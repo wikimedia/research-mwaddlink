@@ -57,6 +57,9 @@ variants:
   production:
     includes: [production-build]
     entrypoint: ["gunicorn", "app:app"]
+    runs:
+      environment:
+        PIP_NO_CACHE_DIR: "1"
     python:
       requirements: [requirements.txt]
   codehealth:
